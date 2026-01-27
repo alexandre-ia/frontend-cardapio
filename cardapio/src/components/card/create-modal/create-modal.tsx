@@ -25,7 +25,7 @@ const Input = ({ label, value, updateValue }: InputProps) => {
   );
 };
 
-export function CreateModal({closeModal}: ModalProps) {
+export function CreateModal({ closeModal }: ModalProps) {
   const [title, setTitle] = useState("");
   const [price, setPrice] = useState<number>(0);
   const [image, setImage] = useState("");
@@ -42,14 +42,29 @@ export function CreateModal({closeModal}: ModalProps) {
     mutate(foodData);
   };
 
-  useEffect(() => {
-      if(!isSuccess) return;
+  const handleClose = () => {
+    const hasData = title || price > 0 || image;
+
+    if (hasData) {
+      if (window.confirm("Você tem dados não salvos. Deseja sair sem salvar?")) {
+        closeModal();
+      }
+    } else {
       closeModal();
-    }, [isSuccess]);  
+    }
+  };
+
+  useEffect(() => {
+    if (!isSuccess) return;
+    closeModal();
+  }, [isSuccess]);
 
   return (
     <div className="modal-overlay">
       <div className="modal-body">
+        <button onClick={handleClose} className="btn-close" type="button" aria-label="Fechar">
+          &times;
+        </button>
         <h2>Cadastre um novo item no cardápio</h2>
 
         <form className="input-container">
@@ -64,9 +79,9 @@ export function CreateModal({closeModal}: ModalProps) {
           <Input label="Imagem" value={image} updateValue={setImage} />
         </form>
 
-         <button onClick={submit} className="btn-secondary">
-                    {isPending ? 'postando...' : 'postar'}
-                </button>
+        <button onClick={submit} className="btn-secondary">
+          {isPending ? 'postando...' : 'Postar'}
+        </button>
       </div>
     </div>
   );

@@ -1,10 +1,10 @@
-import axios, { Axios, type AxiosPromise } from "axios";
+import axios, { type AxiosPromise } from "axios";
 import type { FoodData } from "../interface/FoodData";
 import { useQuery } from "@tanstack/react-query";
 
-const API_URL = "http://localhost:8080";
+import { API_URL } from "../utils/api";
 
-const fetchData = async (): AxiosPromise<FoodData[]> => { 
+const fetchData = async (): AxiosPromise<FoodData[]> => {
   const response = axios.get(API_URL + "/food");
   return response;
 }
@@ -16,7 +16,7 @@ export function useFoodData() {
     retry: 2
   })
 
-  return{
+  return {
     ...query,
     data: query.data?.data
   }

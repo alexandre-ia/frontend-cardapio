@@ -2,7 +2,7 @@ import axios from "axios";
 import type { FoodData } from "../interface/FoodData";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-const API_URL = "http://localhost:8080";
+import { API_URL } from "../utils/api";
 
 const postData = async (data: FoodData): Promise<FoodData> => {
   const response = await axios.post<FoodData>(`${API_URL}/food`, data);

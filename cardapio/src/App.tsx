@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import './App.css'
-import { Crad } from './components/card/cards';
+import { Card } from './components/card/cards';
 import { CreateModal } from './components/card/create-modal/create-modal';
 import { useFoodData } from './hooks/useFoodData';
 
@@ -16,16 +16,18 @@ function App() {
     <div className='container'>
       <h1>Cardápio</h1>
       <div className='card-grid'>
-        {data?.map(foodData => 
-        <Crad 
-        price={foodData.price} 
-        title={foodData.title} 
-        image={foodData.image}/>
+        {data?.map(foodData =>
+          <Card
+            key={foodData.id}
+            id={foodData.id}
+            price={foodData.price}
+            title={foodData.title}
+            image={foodData.image} />
         )}
-        
+
       </div>
-        {isModalOpen && <CreateModal closeModal={handleOpenModal}/>}
-        <button onClick={handleOpenModal}>novo</button>
+      {isModalOpen && <CreateModal closeModal={handleOpenModal} />}
+      <button onClick={handleOpenModal}>Novo</button>
     </div>
   )
 }
